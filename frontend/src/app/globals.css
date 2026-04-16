@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  /* Green Athletic Palette v2 */
+  --color-primary: #006b0a;
+  --color-primary-container: #59ee50;
+  --color-on-primary-container: #005406;
+  --color-on-primary: #d2ffc4;
+  
+  --color-secondary: #535b71;
+  --color-secondary-container: #dae2fd;
+  --color-on-secondary-container: #4a5167;
+  
+  --color-tertiary: #00666d;
+  --color-tertiary-container: #19edfd;
+  --color-on-tertiary-container: #00535a;
+  
+  --color-background: #f6f6ff;
+  --color-surface: #f6f6ff;
+  --color-on-surface: #272e42;
+  --color-on-background: #272e42;
+  
+  --color-surface-dim: #c7d4fa;
+  --color-surface-bright: #f6f6ff;
+  
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eef0ff;
+  --color-surface-container: #e2e7ff;
+  --color-surface-container-high: #d9e2ff;
+  --color-surface-container-highest: #d1dcff;
+  
+  --color-outline: #6f768e;
+  --color-outline-variant: #a5adc6;
+  
+  --color-error: #b02500;
+  --color-error-container: #f95630;
+  
+  --font-headline: var(--font-be-vietnam-pro), sans-serif;
+  --font-body: var(--font-be-vietnam-pro), sans-serif; /* Standardizing for editorial look */
+  --font-label: var(--font-be-vietnam-pro), sans-serif;
+
+  --radius-default: 0.125rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.75rem; /* Larger radius for modern look (v2) */
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+}
+
+/* Custom Utilities from Green Kinetic v2 */
+@utility kinetic-gradient {
+  background: linear-gradient(135deg, #006b0a 0%, #59ee50 100%);
+}
+
+@utility btn-primary-gradient {
+  background: linear-gradient(135deg, #006b0a 0%, #59ee50 100%);
+}
+
+@utility active-glow {
+  box-shadow: 0 0 20px rgba(89, 238, 80, 0.3);
+}
+
+@utility active-scale-hover {
+  @apply hover:scale-[1.02] active:scale-[0.98] transition-all;
+}
+
+@utility glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+}
+
+@utility kinetic-glass {
+  background: rgba(246, 246, 255, 0.7);
+  backdrop-filter: blur(20px);
+}
+
+@utility asymmetric-clip {
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+}
+
+@layer base {
+  :root {
+    --background: #f6f6ff;
+    --foreground: #272e42;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply font-body antialiased;
+  }
+}
+
+/* Material Symbols Support */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.input-focus-accent:focus {
+  border-bottom: 2px solid #006b0a;
+  outline: none;
+}
